@@ -261,3 +261,232 @@
     status.textContent = "Opening your email app…";
   });
 })();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+(function () {
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fine = matchMedia("(pointer: fine)").matches;
+
+  /* ---------- Preloader ---------- */
+  const loader = document.createElement("div");
+  loader.id = "loader";
+  loader.innerHTML = "<span></span>";
+  document.body.appendChild(loader);
+  const hideLoader = () => setTimeout(() => loader.classList.add("done"), 350);
+  if (document.readyState === "complete") hideLoader();
+  else addEventListener("load", hideLoader);
+  setTimeout(hideLoader, 3000); // safety: never block the page
+
+  /* ---------- Toast ---------- */
+  const toast = document.createElement("div");
+  toast.id = "toast";
+  document.body.appendChild(toast);
+  let toastTimer;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+  }
+
+  /* ---------- Theme toggle (remembers your choice) ---------- */
+  const themeBtn = document.createElement("button");
+  themeBtn.id = "theme";
+  themeBtn.setAttribute("aria-label", "Switch dark or light theme");
+  const menuBtn = $("#menu");
+  menuBtn.parentNode.insertBefore(themeBtn, $("#links").nextSibling);
+  if (window.innerWidth <= 900) menuBtn.parentNode.insertBefore(themeBtn, menuBtn);
+
+  function applyTheme(t) {
+    document.documentElement.setAttribute("data-theme", t);
+    themeBtn.textContent = t === "light" ? "🌙" : "☀️";
+  }
+  let saved = "dark";
+  try { saved = localStorage.getItem("theme") || "dark"; } catch (e) {}
+  applyTheme(saved);
+  themeBtn.addEventListener("click", () => {
+    const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+    applyTheme(next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+  });
+
+  /* ---------- Cursor ring (desktop only) ---------- */
+  if (!reduce && fine) {
+    const ring = document.createElement("div");
+    ring.id = "ring";
+    document.body.appendChild(ring);
+    let x = 0, y = 0, tx = 0, ty = 0;
+
+    addEventListener("mousemove", (e) => {
+      tx = e.clientX;
+      ty = e.clientY;
+      ring.classList.add("show");
+    });
+    document.addEventListener("mouseleave", () => ring.classList.remove("show"));
+
+    (function follow() {
+      x += (tx - x) * 0.18;
+      y += (ty - y) * 0.18;
+      ring.style.transform = `translate(${x}px, ${y}px)`;
+      requestAnimationFrame(follow);
+    })();
+
+    document.addEventListener("mouseover", (e) => {
+      ring.classList.toggle("big", !!e.target.closest("a, button, .card, .ach-img, input, textarea"));
+    });
+  }
+
+  /* ---------- Button ripple + magnetic pull ---------- */
+  $$(".btn").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      const r = btn.getBoundingClientRect();
+      const size = Math.max(r.width, r.height);
+      const dot = document.createElement("span");
+      dot.className = "ripple";
+      dot.style.cssText =
+        `width:${size}px;height:${size}px;left:${e.clientX - r.left - size / 2}px;top:${e.clientY - r.top - size / 2}px`;
+      btn.appendChild(dot);
+      setTimeout(() => dot.remove(), 650);
+    });
+
+    if (!reduce && fine) {
+      btn.addEventListener("mousemove", (e) => {
+        const r = btn.getBoundingClientRect();
+        const dx = e.clientX - (r.left + r.width / 2);
+        const dy = e.clientY - (r.top + r.height / 2);
+        btn.style.transform = `translate(${dx * 0.25}px, ${dy * 0.35}px)`;
+      });
+      btn.addEventListener("mouseleave", () => (btn.style.transform = ""));
+    }
+  });
+
+  /* ---------- Card spotlight ---------- */
+  $$(".card, .ach-card, .skill-group, .stat").forEach((el) => {
+    el.addEventListener("mousemove", (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", e.clientX - r.left + "px");
+      el.style.setProperty("--my", e.clientY - r.top + "px");
+    });
+  });
+
+  /* ---------- Name scramble effect ---------- */
+  const nameEl = $$(".hero h1")[1];
+  if (nameEl && !reduce) {
+    const finalText = nameEl.textContent;
+    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&";
+    let running = false;
+
+    function scramble() {
+      if (running) return;
+      running = true;
+      let frame = 0;
+      const total = 28;
+      const timer = setInterval(() => {
+        nameEl.textContent = finalText
+          .split("")
+          .map((ch, i) =>
+            ch === " " ? " " : i < (frame / total) * finalText.length
+              ? ch
+              : chars[Math.floor(Math.random() * chars.length)]
+          )
+          .join("");
+        if (++frame > total) {
+          clearInterval(timer);
+          nameEl.textContent = finalText;
+          running = false;
+        }
+      }, 40);
+    }
+    setTimeout(scramble, 700);
+    nameEl.addEventListener("mouseenter", scramble);
+  }
+
+  /* ---------- Hero photo parallax ---------- */
+  const photo = $(".photo");
+  const hero = $("#home");
+  if (photo && hero && !reduce && fine) {
+    hero.addEventListener("mousemove", (e) => {
+      const r = hero.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      photo.style.animation = "none";
+      photo.style.transform = `translate(${x * 24}px, ${y * 24}px) rotate(${x * 6}deg)`;
+    });
+    hero.addEventListener("mouseleave", () => {
+      photo.style.transform = "";
+      photo.style.animation = "";
+    });
+  }
+
+  /* ---------- Click email or phone to copy ---------- */
+  $$('.contact a[href^="mailto:"], .contact a[href^="tel:"]').forEach((a) => {
+    a.addEventListener("click", (e) => {
+      if (!navigator.clipboard) return;       // fall back to normal link
+      e.preventDefault();
+      const text = a.getAttribute("href").replace(/^(mailto:|tel:)/, "");
+      navigator.clipboard.writeText(text).then(
+        () => showToast("Copied: " + text),
+        () => (location.href = a.href)
+      );
+    });
+  });
+
+  /* ---------- Toast on contact form actions ---------- */
+  const send = $("#send");
+  if (send) {
+    send.addEventListener("click", () => {
+      setTimeout(() => {
+        const s = $("#status").textContent;
+        if (s) showToast(s);
+      }, 50);
+    });
+  }
+})();
