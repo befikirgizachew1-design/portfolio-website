@@ -17,11 +17,11 @@
       links.classList.remove("open");
       menu.setAttribute("aria-expanded", "false");
       menu.textContent = "☰";
-    })
+    }),
   );
 
   /* ---------- Scroll progress + back-to-top ---------- */
-  
+
   const progress = $("#progress");
   const topBtn = $("#top");
   addEventListener(
@@ -32,10 +32,10 @@
       progress.style.width = p * 100 + "%";
       topBtn.classList.toggle("show", h.scrollTop > 500);
     },
-    { passive: true }
+    { passive: true },
   );
   topBtn.addEventListener("click", () =>
-    scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" })
+    scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }),
   );
 
   /* ---------- Cursor glow (desktop only) ---------- */
@@ -51,8 +51,15 @@
 
   /* ---------- Typing effect ---------- */
   const roleEl = $("#role");
-  const roles = ["Web Developer", "UI Designer", "Node.js Developer", "Freelancer"];
-  let ri = 0, ci = 0, deleting = false;
+  const roles = [
+    "Web Developer",
+    "UI Designer",
+    "Node.js Developer",
+    "Freelancer",
+  ];
+  let ri = 0,
+    ci = 0,
+    deleting = false;
 
   function type() {
     const word = roles[ri];
@@ -76,7 +83,7 @@
   /* ---------- Scroll reveal, skill bars, counters ---------- */
   const fills = $$(".fill");
   fills.forEach((f) => {
-    f.dataset.w = f.style.width;           // remember the real width
+    f.dataset.w = f.style.width; // remember the real width
     if (!reduce) f.style.width = "0";
   });
 
@@ -101,7 +108,7 @@
         revealObserver.unobserve(el);
       });
     },
-    { threshold: 0.15 }
+    { threshold: 0.15 },
   );
   $$(".rv").forEach((el) => revealObserver.observe(el));
 
@@ -112,17 +119,22 @@
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           navLinks.forEach((a) =>
-            a.classList.toggle("active", a.getAttribute("href") === "#" + entry.target.id)
+            a.classList.toggle(
+              "active",
+              a.getAttribute("href") === "#" + entry.target.id,
+            ),
           );
         }
       });
     },
-    { rootMargin: "-40% 0px -55% 0px" }
+    { rootMargin: "-40% 0px -55% 0px" },
   );
-  ["home", "about", "skills", "projects", "achievements", "contact"].forEach((id) => {
-    const sec = document.getElementById(id);
-    if (sec) navObserver.observe(sec);
-  });
+  ["home", "about", "skills", "projects", "achievements", "contact"].forEach(
+    (id) => {
+      const sec = document.getElementById(id);
+      if (sec) navObserver.observe(sec);
+    },
+  );
 
   /* ---------- Project filter ---------- */
   const filterBtns = $$(".filters button");
@@ -130,10 +142,11 @@
     btn.addEventListener("click", () => {
       filterBtns.forEach((b) => b.classList.toggle("on", b === btn));
       $$(".card").forEach((card) => {
-        const hide = btn.dataset.f !== "all" && card.dataset.c !== btn.dataset.f;
+        const hide =
+          btn.dataset.f !== "all" && card.dataset.c !== btn.dataset.f;
         card.classList.toggle("hide", hide);
       });
-    })
+    }),
   );
 
   /* ---------- 3D tilt on cards ---------- */
@@ -143,8 +156,7 @@
         const r = card.getBoundingClientRect();
         const x = (e.clientX - r.left) / r.width - 0.5;
         const y = (e.clientY - r.top) / r.height - 0.5;
-        card.style.transform =
-          `perspective(700px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateY(-4px)`;
+        card.style.transform = `perspective(700px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateY(-4px)`;
       });
       card.addEventListener("mouseleave", () => (card.style.transform = ""));
     });
@@ -158,7 +170,7 @@
       lightImg.src = img.src;
       lightImg.alt = img.alt;
       lightbox.classList.add("open");
-    })
+    }),
   );
   lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
   addEventListener("keydown", (e) => {
@@ -169,7 +181,9 @@
   const canvas = $("#net");
   const ctx = canvas.getContext("2d");
   const colors = ["#ff3eb5", "#df54f4", "#3b82f6"];
-  let pts = [], mx = -999, my = -999;
+  let pts = [],
+    mx = -999,
+    my = -999;
 
   function resize() {
     canvas.width = canvas.offsetWidth;
@@ -264,53 +278,6 @@
   });
 })();
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 (function () {
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
@@ -339,173 +306,8 @@
     toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
   }
 
-  /* ---------- Theme toggle (remembers your choice) ---------- */
-  const themeBtn = document.createElement("button");
-  themeBtn.id = "theme";
-  themeBtn.setAttribute("aria-label", "Switch dark or light theme");
-  const menuBtn = $("#menu");
-  menuBtn.parentNode.insertBefore(themeBtn, $("#links").nextSibling);
-  if (window.innerWidth <= 900)
-    menuBtn.parentNode.insertBefore(themeBtn, menuBtn);
 
-  function applyTheme(t) {
-    document.documentElement.setAttribute("data-theme", t);
-    themeBtn.textContent = t === "light" ? "🌙" : "☀️";
-  }
-  let saved = "dark";
-  try {
-    saved = localStorage.getItem("theme") || "dark";
-  } catch (e) {}
-  applyTheme(saved);
-  themeBtn.addEventListener("click", () => {
-    const next =
-      document.documentElement.getAttribute("data-theme") === "light"
-        ? "dark"
-        : "light";
-    applyTheme(next);
-    try {
-      localStorage.setItem("theme", next);
-    } catch (e) {}
-  });
 
-  /* ---------- Cursor ring (desktop only) ---------- */
-  if (!reduce && fine) {
-    const ring = document.createElement("div");
-    ring.id = "ring";
-    document.body.appendChild(ring);
-    let x = 0,
-      y = 0,
-      tx = 0,
-      ty = 0;
 
-    addEventListener("mousemove", (e) => {
-      tx = e.clientX;
-      ty = e.clientY;
-      ring.classList.add("show");
-    });
-    document.addEventListener("mouseleave", () =>
-      ring.classList.remove("show"),
-    );
 
-    (function follow() {
-      x += (tx - x) * 0.18;
-      y += (ty - y) * 0.18;
-      ring.style.transform = `translate(${x}px, ${y}px)`;
-      requestAnimationFrame(follow);
-    })();
-
-    document.addEventListener("mouseover", (e) => {
-      ring.classList.toggle(
-        "big",
-        !!e.target.closest("a, button, .card, .ach-img, input, textarea"),
-      );
-    });
-  }
-
-  /* ---------- Button ripple + magnetic pull ---------- */
-  $$(".btn").forEach((btn) => {
-    btn.addEventListener("click", (e) => {
-      const r = btn.getBoundingClientRect();
-      const size = Math.max(r.width, r.height);
-      const dot = document.createElement("span");
-      dot.className = "ripple";
-      dot.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - r.left - size / 2}px;top:${e.clientY - r.top - size / 2}px`;
-      btn.appendChild(dot);
-      setTimeout(() => dot.remove(), 650);
-    });
-
-    if (!reduce && fine) {
-      btn.addEventListener("mousemove", (e) => {
-        const r = btn.getBoundingClientRect();
-        const dx = e.clientX - (r.left + r.width / 2);
-        const dy = e.clientY - (r.top + r.height / 2);
-        btn.style.transform = `translate(${dx * 0.25}px, ${dy * 0.35}px)`;
-      });
-      btn.addEventListener("mouseleave", () => (btn.style.transform = ""));
-    }
-  });
-
-  /* ---------- Card spotlight ---------- */
-  $$(".card, .ach-card, .skill-group, .stat").forEach((el) => {
-    el.addEventListener("mousemove", (e) => {
-      const r = el.getBoundingClientRect();
-      el.style.setProperty("--mx", e.clientX - r.left + "px");
-      el.style.setProperty("--my", e.clientY - r.top + "px");
-    });
-  });
-
-  /* ---------- Name scramble effect ---------- */
-  const nameEl = $$(".hero h1")[1];
-  if (nameEl && !reduce) {
-    const finalText = nameEl.textContent;
-    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&";
-    let running = false;
-
-    function scramble() {
-      if (running) return;
-      running = true;
-      let frame = 0;
-      const total = 28;
-      const timer = setInterval(() => {
-        nameEl.textContent = finalText
-          .split("")
-          .map((ch, i) =>
-            ch === " "
-              ? " "
-              : i < (frame / total) * finalText.length
-                ? ch
-                : chars[Math.floor(Math.random() * chars.length)],
-          )
-          .join("");
-        if (++frame > total) {
-          clearInterval(timer);
-          nameEl.textContent = finalText;
-          running = false;
-        }
-      }, 40);
-    }
-    setTimeout(scramble, 700);
-    nameEl.addEventListener("mouseenter", scramble);
-  }
-
-  /* ---------- Hero photo parallax ---------- */
-  const photo = $(".photo");
-  const hero = $("#home");
-  if (photo && hero && !reduce && fine) {
-    hero.addEventListener("mousemove", (e) => {
-      const r = hero.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      photo.style.animation = "none";
-      photo.style.transform = `translate(${x * 24}px, ${y * 24}px) rotate(${x * 6}deg)`;
-    });
-    hero.addEventListener("mouseleave", () => {
-      photo.style.transform = "";
-      photo.style.animation = "";
-    });
-  }
-
-  /* ---------- Click email or phone to copy ---------- */
-  $$('.contact a[href^="mailto:"], .contact a[href^="tel:"]').forEach((a) => {
-    a.addEventListener("click", (e) => {
-      if (!navigator.clipboard) return; // fall back to normal link
-      e.preventDefault();
-      const text = a.getAttribute("href").replace(/^(mailto:|tel:)/, "");
-      navigator.clipboard.writeText(text).then(
-        () => showToast("Copied: " + text),
-        () => (location.href = a.href),
-      );
-    });
-  });
-
-  /* ---------- Toast on contact form actions ---------- */
-  const send = $("#send");
-  if (send) {
-    send.addEventListener("click", () => {
-      setTimeout(() => {
-        const s = $("#status").textContent;
-        if (s) showToast(s);
-      }, 50);
-    });
-  }
-})();
+  
