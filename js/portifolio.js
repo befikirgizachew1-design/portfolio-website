@@ -458,7 +458,31 @@
     });
   }
 
- 
+  /* ---------- Click email or phone to copy ---------- */
+  $$('.contact a[href^="mailto:"], .contact a[href^="tel:"]').forEach((a) => {
+    a.addEventListener("click", (e) => {
+      if (!navigator.clipboard) return; // fall back to normal link
+      e.preventDefault();
+      const text = a.getAttribute("href").replace(/^(mailto:|tel:)/, "");
+      navigator.clipboard.writeText(text).then(
+        () => showToast("Copied: " + text),
+        () => (location.href = a.href),
+      );
+    });
+  });
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
