@@ -441,11 +441,24 @@
     nameEl.addEventListener("mouseenter", scramble);
   }
 
+  /* ---------- Hero photo parallax ---------- */
+  const photo = $(".photo");
+  const hero = $("#home");
+  if (photo && hero && !reduce && fine) {
+    hero.addEventListener("mousemove", (e) => {
+      const r = hero.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      photo.style.animation = "none";
+      photo.style.transform = `translate(${x * 24}px, ${y * 24}px) rotate(${x * 6}deg)`;
+    });
+    hero.addEventListener("mouseleave", () => {
+      photo.style.transform = "";
+      photo.style.animation = "";
+    });
+  }
+
  
-
-
-
-
 
 
 
