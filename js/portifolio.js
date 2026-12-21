@@ -473,6 +473,17 @@
 
 
 
+  /* ---------- Toast on contact form actions ---------- */
+  const send = $("#send");
+  if (send) {
+    send.addEventListener("click", () => {
+      setTimeout(() => {
+        const s = $("#status").textContent;
+        if (s) showToast(s);
+      }, 50);
+    });
+  }
+})();
 
 
 
