@@ -471,8 +471,6 @@
     });
   });
 
-
-
   /* ---------- Toast on contact form actions ---------- */
   const send = $("#send");
   if (send) {
@@ -484,6 +482,8 @@
     });
   }
 })();
+
+
 
 
 
