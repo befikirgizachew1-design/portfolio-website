@@ -248,34 +248,79 @@
       </section>
 
       <!-- Contact -->
-      <section id="contact">
-        <div class="wrap">
-          <h2>Contact</h2>
-          <div class="contact">
+   
+<section id="contact">
+    <div class="wrap">
+        <h2>Contact</h2>
+
+        <div class="contact">
+
             <div>
-              <p>
-                Have a project in mind or want to work together? Send a message
-                and I’ll reply within two days.
-              </p>
-              <ul>
-                <li><a href="mailto:befikirgizachew1@gmail.com">befikirgizachew1@gmail.com</a></li>
-                <li><a href="tel:+251926169615">+251 926169615</a></li>
-                <li>Arbaminch, Ethiopia</li>
-              </ul>
+                <p>
+                    Have a project in mind or want to work together?
+                    Send a message and I’ll reply within two days.
+                </p>
+
+                <ul>
+                    <li>
+                        <a href="mailto:befikirgizachew1@gmail.com">
+                            befikirgizachew1@gmail.com
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="tel:+251926169615">
+                            +251 926169615
+                        </a>
+                    </li>
+
+                    <li>Arbaminch, Ethiopia</li>
+                </ul>
             </div>
+
+            <!-- Contact Form -->
             <div>
-              <label for="n">Your name</label>
-              <input id="n" autocomplete="name" />
-              <label for="e">Your email</label>
-              <input id="e" type="email" autocomplete="email" />
-              <label for="m">Message</label>
-              <textarea id="m"></textarea>
-              <button class="btn primary" id="send" type="button">Send message</button>
-              <div id="status" role="status"></div>
+                <form id="contact-form">
+
+                    <label for="n">Your name</label>
+                    <input
+                        id="n"
+                        type="text"
+                        autocomplete="name"
+                        required
+                    />
+
+                    <label for="e">Your email</label>
+                    <input
+                        id="e"
+                        type="email"
+                        autocomplete="email"
+                        required
+                    />
+
+                    <label for="m">Message</label>
+                    <textarea
+                        id="m"
+                        required
+                    ></textarea>
+
+                    <button
+                        class="btn primary"
+                        id="send"
+                        type="submit"
+                    >
+                        Send message
+                    </button>
+
+                    <div id="status" role="status"></div>
+
+                </form>
             </div>
-          </div>
+
         </div>
-      </section>
+    </div>
+</section>
+
     </main>
 
     <footer>
@@ -284,8 +329,8 @@
         <a href="#home">Back to top ↑</a>
       </div>
     </footer>
-
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
     <script src="js/script.js"></script>
-    <script src="js/form.js"></script>
+    <script src="js/email.js"></script>
   </body>
 </html>
