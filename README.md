@@ -15,19 +15,36 @@ The project is part of my learning journey as a Software Engineering student. It
 ## Project Structure
 
 ```text
+
 portfolio/
+│
+├── .github/
+│   └── workflows/
+│       ├── docker-build.yml
+│       └── test.yml
 │
 ├── css/
 │   └── portfolio.css
 │
+├── files/
+│   └── Befikir_Gizachew_CV.pdf
+│
+├── github.com/
+│
 ├── images/
-│   └── my-image.jpg
+│   ├── my-image.JPG
+│   └── Udacity.png
 │
 ├── js/
-│   └── portfolio.js
+│   ├── email.js
+│   └── script.js
 │
+├── .dockerignore
+├── Dockerfile
 ├── index.html
+├── nginx.conf
 └── README.md
+
 
 ```
 
